@@ -12,6 +12,9 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   const revealItems = document.querySelectorAll("[data-reveal]");
+  // threshold must stay 0: a ratio-based threshold (e.g. 0.01) can never be
+  // reached by sections taller than ~100 viewports, such as the long LaTeX
+  // archive notes, leaving their whole content stuck at opacity 0.
   if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     document.documentElement.classList.add("has-reveal");
     const revealObserver = new IntersectionObserver((entries) => {
@@ -21,7 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
           revealObserver.unobserve(entry.target);
         }
       });
-    }, { rootMargin: "0px 0px -7%", threshold: 0.01 });
+    }, { rootMargin: "0px 0px -7%", threshold: 0 });
     revealItems.forEach((item) => revealObserver.observe(item));
   }
 

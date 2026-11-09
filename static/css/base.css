@@ -30,6 +30,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Keep anchor targets (e.g. archive table of contents) clear of the sticky header. */
+  scroll-padding-top: 96px;
   background: var(--bg);
 }
 
