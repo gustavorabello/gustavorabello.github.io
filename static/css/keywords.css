@@ -74,7 +74,6 @@
   margin-top: 24px;
   padding-top: 24px;
   border-top: 1px solid var(--line);
-  scroll-margin-top: 110px;
 }
 .keyword-results[hidden] { display: none; }
 .keyword-results-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: start; }
@@ -231,6 +230,11 @@
   .keyword-videos { padding-top: 20px; border-top: 1px solid var(--line); border-left: 0; }
   .keyword-videos-content { position: static; }
   .keyword-video-grid { flex: none; max-height: min(520px, 70svh); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+}
+/* Let the page scroll past the filters when the viewport is too short for a video. */
+@media (max-height: 760px) {
+  .keyword-results-layout.is-video-view { max-height: none; }
+  .is-video-view .keyword-video-grid { max-height: max(270px, 60svh); overscroll-behavior-y: auto; }
 }
 @media (max-width: 680px) { .keyword-video-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 540px) {

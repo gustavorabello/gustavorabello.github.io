@@ -6,8 +6,8 @@
   <title>Definição de Erros e Normas | Gustavo R. Anjos</title>
   <meta name="description" content="Numerical simulation of single- and two-phase flows, heat transfer and scientific computing.">
   <base href="../../">
-  <link rel="stylesheet" href="static/css/base.css?v=9a926782c4c1">
-  <link rel="stylesheet" href="static/css/archive.css?v=9a926782c4c1">
+  <link rel="stylesheet" href="static/css/base.css?v=1ada99dddaeb">
+  <link rel="stylesheet" href="static/css/archive.css?v=1ada99dddaeb">
 </head>
 <body class="page-archive">
   <header class="site-header">
@@ -76,11 +76,9 @@ e_{rel} = \frac{\|u - u_h\|}{\|u\|}
 <ul>
 <li><p>Norma <span class="math inline">\(L^2\)</span> discreta: <span class="math display">\[\begin{equation}
     \|e\|_{L^2} = \left( \sum_{i=1}^{N} |e_i|^2 \right)^{1/2}
-
 \end{equation}\]</span></p></li>
 <li><p>Norma do máximo (<span class="math inline">\(L^\infty\)</span>): <span class="math display">\[\begin{equation}
     \|e\|_{L^\infty} = \max_{1 \le i \le N} |e_i|
-
 \end{equation}\]</span></p></li>
 </ul>
 <h5 id="normas-em-malhas-não-estruturadas-mef">Normas em malhas não estruturadas (MEF)</h5>
@@ -88,11 +86,9 @@ e_{rel} = \frac{\|u - u_h\|}{\|u\|}
 <ul>
 <li><p>Norma <span class="math inline">\(L^2\)</span>: <span class="math display">\[\begin{equation}
     \|e\|_{L^2(\Omega)} = \left( \int_{\Omega} |u - u_h|^2 \, d\Omega \right)^{1/2}
-
 \end{equation}\]</span></p></li>
 <li><p>Norma <span class="math inline">\(H^1\)</span>: <span class="math display">\[\begin{equation}
     \|e\|_{H^1(\Omega)} = \left( \int_{\Omega} |u - u_h|^2 + |\nabla(u - u_h)|^2 \, d\Omega \right)^{1/2}
-
 \end{equation}\]</span></p></li>
 </ul>
 <p>Para o Método de Elementos Finitos, as normas podem ser escritas em forma matricial, utilizando as matrizes do sistema discreto.</p>
@@ -100,11 +96,9 @@ e_{rel} = \frac{\|u - u_h\|}{\|u\|}
 <ul>
 <li><p>Norma <span class="math inline">\(L^2\)</span>: <span class="math display">\[\begin{equation}
     \|e\|_{L^2(\Omega)} = \left( \mathbf{e}^T \mathbf{M} \mathbf{e} \right)^{1/2}
-
 \end{equation}\]</span></p></li>
 <li><p>Norma <span class="math inline">\(H^1\)</span>: <span class="math display">\[\begin{equation}
     \|e\|_{H^1(\Omega)} = \left( \mathbf{e}^T \mathbf{M} \mathbf{e} + \mathbf{e}^T \mathbf{K} \mathbf{e} \right)^{1/2}
-
 \end{equation}\]</span></p></li>
 </ul>
 <p>onde <span class="math inline">\(\mathbf{M}\)</span> é a matriz de massa, definida por</p>
@@ -171,10 +165,10 @@ h \sim N^{-1/d}.
 </ul>
 <p>Dessa forma, a inclinação das retas em gráficos log-log de erro em função de <span class="math inline">\(N\)</span> permite inferir a ordem de convergência do método em termos de <span class="math inline">\(h\)</span>, desde que a dimensão do problema seja conhecida.</p>
 <p><strong>Observação:</strong> a análise de convergência pode ser realizada tanto em função do tamanho de elemento <span class="math inline">\(h\)</span> quanto do número de elementos <span class="math inline">\(N\)</span>, sendo essas duas abordagens equivalentes do ponto de vista assintótico. No entanto, ao utilizar <span class="math inline">\(N\)</span> como variável independente, é necessário levar em conta a relação <span class="math inline">\(N \sim h^{-d}\)</span>, de modo que as taxas de convergência devem ser interpretadas na forma <span class="math inline">\(\|e\| \sim N^{-p/d}\)</span>, conforme descrito anteriormente. Em malhas não estruturadas ou não uniformes, essa relação permanece aproximada, mas ainda fornece uma estimativa consistente da ordem de convergência.</p>
-<p>As Figs. <a href="#fig:erro_N" data-reference-type="ref" data-reference="fig:erro_N">1</a> e <a href="#fig:erro_h" data-reference-type="ref" data-reference="fig:erro_h">2</a> apresentam, respectivamente, a evolução do erro numérico em função do número de elementos <span class="math inline">\(N\)</span> e do tamanho característico da malha <span class="math inline">\(h\)</span>, ambas em escala log-log. Essas duas representações são equivalentes do ponto de vista assintótico, mas fornecem interpretações complementares da qualidade da aproximação numérica.</p>
-<p>Na Fig. <a href="#fig:erro_N" data-reference-type="ref" data-reference="fig:erro_N">1</a>, observa-se que o erro decresce com o aumento do número de elementos, evidenciando o efeito do refinamento global da malha. As inclinações das curvas indicam que a norma <span class="math inline">\(L^2\)</span> apresenta comportamento compatível com <span class="math inline">\(\mathcal{O}(N^{-1})\)</span>, enquanto a norma <span class="math inline">\(H^1\)</span> segue aproximadamente <span class="math inline">\(\mathcal{O}(N^{-1/2})\)</span>. Esse resultado está em concordância com a relação teórica <span class="math inline">\(N \sim h^{-d}\)</span>, considerando um problema bidimensional (<span class="math inline">\(d=2\)</span>), na qual uma ordem <span class="math inline">\(\mathcal{O}(h^2)\)</span> em <span class="math inline">\(L^2\)</span> se traduz em <span class="math inline">\(\mathcal{O}(N^{-1})\)</span>, e uma ordem <span class="math inline">\(\mathcal{O}(h)\)</span> em <span class="math inline">\(H^1\)</span> corresponde a <span class="math inline">\(\mathcal{O}(N^{-1/2})\)</span>.</p>
-<p>Já na Fig. <a href="#fig:erro_h" data-reference-type="ref" data-reference="fig:erro_h">2</a>, a análise é realizada diretamente em função do tamanho de elemento, permitindo uma interpretação mais imediata da ordem de convergência do método numérico. Nesse caso, observa-se que o erro na norma <span class="math inline">\(L^2\)</span> apresenta comportamento aproximadamente quadrático, isto é, <span class="math inline">\(\mathcal{O}(h^2)\)</span>, enquanto o erro na norma <span class="math inline">\(H^1\)</span> apresenta comportamento linear, <span class="math inline">\(\mathcal{O}(h)\)</span>. Esses resultados são característicos de aproximações por elementos finitos lineares, nas quais a variável primária é aproximada com ordem superior à de seu gradiente.</p>
-<p>De forma geral, a Fig. <a href="#fig:erro_h" data-reference-type="ref" data-reference="fig:erro_h">2</a> fornece uma interpretação mais direta das propriedades de aproximação do método, enquanto a Fig. <a href="#fig:erro_N" data-reference-type="ref" data-reference="fig:erro_N">1</a> é útil para avaliar o custo computacional em termos do número de graus de liberdade. A consistência entre ambas as representações confirma a correta implementação do método numérico e a obtenção da ordem de convergência esperada.</p>
+<p>As Figs. <a href="archive/recomendacoes-textos-cientificos-erros/index.html#fig:erro_N" data-reference-type="ref" data-reference="fig:erro_N">1</a> e <a href="archive/recomendacoes-textos-cientificos-erros/index.html#fig:erro_h" data-reference-type="ref" data-reference="fig:erro_h">2</a> apresentam, respectivamente, a evolução do erro numérico em função do número de elementos <span class="math inline">\(N\)</span> e do tamanho característico da malha <span class="math inline">\(h\)</span>, ambas em escala log-log. Essas duas representações são equivalentes do ponto de vista assintótico, mas fornecem interpretações complementares da qualidade da aproximação numérica.</p>
+<p>Na Fig. <a href="archive/recomendacoes-textos-cientificos-erros/index.html#fig:erro_N" data-reference-type="ref" data-reference="fig:erro_N">1</a>, observa-se que o erro decresce com o aumento do número de elementos, evidenciando o efeito do refinamento global da malha. As inclinações das curvas indicam que a norma <span class="math inline">\(L^2\)</span> apresenta comportamento compatível com <span class="math inline">\(\mathcal{O}(N^{-1})\)</span>, enquanto a norma <span class="math inline">\(H^1\)</span> segue aproximadamente <span class="math inline">\(\mathcal{O}(N^{-1/2})\)</span>. Esse resultado está em concordância com a relação teórica <span class="math inline">\(N \sim h^{-d}\)</span>, considerando um problema bidimensional (<span class="math inline">\(d=2\)</span>), na qual uma ordem <span class="math inline">\(\mathcal{O}(h^2)\)</span> em <span class="math inline">\(L^2\)</span> se traduz em <span class="math inline">\(\mathcal{O}(N^{-1})\)</span>, e uma ordem <span class="math inline">\(\mathcal{O}(h)\)</span> em <span class="math inline">\(H^1\)</span> corresponde a <span class="math inline">\(\mathcal{O}(N^{-1/2})\)</span>.</p>
+<p>Já na Fig. <a href="archive/recomendacoes-textos-cientificos-erros/index.html#fig:erro_h" data-reference-type="ref" data-reference="fig:erro_h">2</a>, a análise é realizada diretamente em função do tamanho de elemento, permitindo uma interpretação mais imediata da ordem de convergência do método numérico. Nesse caso, observa-se que o erro na norma <span class="math inline">\(L^2\)</span> apresenta comportamento aproximadamente quadrático, isto é, <span class="math inline">\(\mathcal{O}(h^2)\)</span>, enquanto o erro na norma <span class="math inline">\(H^1\)</span> apresenta comportamento linear, <span class="math inline">\(\mathcal{O}(h)\)</span>. Esses resultados são característicos de aproximações por elementos finitos lineares, nas quais a variável primária é aproximada com ordem superior à de seu gradiente.</p>
+<p>De forma geral, a Fig. <a href="archive/recomendacoes-textos-cientificos-erros/index.html#fig:erro_h" data-reference-type="ref" data-reference="fig:erro_h">2</a> fornece uma interpretação mais direta das propriedades de aproximação do método, enquanto a Fig. <a href="archive/recomendacoes-textos-cientificos-erros/index.html#fig:erro_N" data-reference-type="ref" data-reference="fig:erro_N">1</a> é útil para avaliar o custo computacional em termos do número de graus de liberdade. A consistência entre ambas as representações confirma a correta implementação do método numérico e a obtenção da ordem de convergência esperada.</p>
 <figure id="fig:erro_N" data-latex-placement="h!">
 <img src="media/images/archive/recomendacoes-textos-cientificos/erro-N.png" alt="Figura gerada em LaTeX/TikZ: erro_N">
 <figcaption>Norma do erro em função do número de elementos <span class="math inline">\(N\)</span> (escala log-log). Observa-se que o erro na norma <span class="math inline">\(L^2\)</span> apresenta comportamento compatível com <span class="math inline">\(\mathcal{O}(N^{-1})\)</span>, enquanto o erro na norma <span class="math inline">\(H^1\)</span> é compatível com <span class="math inline">\(\mathcal{O}(N^{-1/2})\)</span>.</figcaption>
@@ -224,7 +218,7 @@ h \sim N^{-1/d}.
     if (!content) {
       return;
     }
-    let scale = 1;
+    let scale = Number.parseFloat(getComputedStyle(content).getPropertyValue('--archive-font-scale')) || 0.75;
     const setScale = (nextScale) => {
       scale = Math.min(1.2, Math.max(0.55, nextScale));
       content.style.setProperty('--archive-font-scale', scale.toFixed(2));
@@ -266,6 +260,6 @@ h \sim N^{-1/d}.
     </footer>
   </div>
 
-  <script src="static/js/main.js?v=9a926782c4c1"></script>
+  <script src="static/js/main.js?v=1ada99dddaeb"></script>
 </body>
 </html>

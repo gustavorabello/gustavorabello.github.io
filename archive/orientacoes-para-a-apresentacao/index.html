@@ -6,8 +6,8 @@
   <title>Orientações para a Apresentação do Trabalho de Conclusão de Curso | Gustavo R. Anjos</title>
   <meta name="description" content="Numerical simulation of single- and two-phase flows, heat transfer and scientific computing.">
   <base href="../../">
-  <link rel="stylesheet" href="static/css/base.css?v=9a926782c4c1">
-  <link rel="stylesheet" href="static/css/archive.css?v=9a926782c4c1">
+  <link rel="stylesheet" href="static/css/base.css?v=1ada99dddaeb">
+  <link rel="stylesheet" href="static/css/archive.css?v=1ada99dddaeb">
 </head>
 <body class="page-archive">
   <header class="site-header">
@@ -223,7 +223,7 @@
     if (!content) {
       return;
     }
-    let scale = 1;
+    let scale = Number.parseFloat(getComputedStyle(content).getPropertyValue('--archive-font-scale')) || 0.75;
     const setScale = (nextScale) => {
       scale = Math.min(1.2, Math.max(0.55, nextScale));
       content.style.setProperty('--archive-font-scale', scale.toFixed(2));
@@ -265,6 +265,6 @@
     </footer>
   </div>
 
-  <script src="static/js/main.js?v=9a926782c4c1"></script>
+  <script src="static/js/main.js?v=1ada99dddaeb"></script>
 </body>
 </html>

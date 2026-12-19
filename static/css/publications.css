@@ -180,24 +180,20 @@
 }
 
 .page-publications .publication-venue {
-  overflow: hidden;
   min-width: 0;
   color: var(--muted);
-  font-size: 0.61rem;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font-size: 0.68rem;
+  letter-spacing: normal;
+  text-transform: none;
+  overflow-wrap: anywhere;
 }
 
 .page-publications .publication-list-item h2 {
-  display: -webkit-box;
-  overflow: hidden;
-  max-width: 100%;
+  overflow-wrap: anywhere;
   font-family: var(--sans);
   font-size: 0.91rem;
   font-weight: 800;
   line-height: 1.18;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
 }
 
 .page-publications .publication-list-item p {
@@ -217,9 +213,7 @@
 }
 
 .page-publications .publication-authors {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .page-publications .publication-links {
@@ -341,22 +335,17 @@
   }
 
   .page-publications .publication-links {
-    justify-content: flex-end;
-    min-width: max-content;
+    justify-content: flex-start;
+    min-width: 0;
   }
 
   .page-publications .publication-list-item {
-    grid-template-columns: minmax(0, 1fr) auto;
     gap: 7px;
     padding: 8px 0 8px 9px;
   }
 
   .page-publications .publication-list-item h2 {
     font-size: 0.84rem;
-  }
-
-  .page-publications .publication-authors {
-    display: none;
   }
 
   .page-publications .publication-bar-item {

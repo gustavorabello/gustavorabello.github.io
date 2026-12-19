@@ -6,8 +6,8 @@
   <title>Analytical Element Matrices for the Quadratic Triangular Element (TRI6) | Gustavo R. Anjos</title>
   <meta name="description" content="Numerical simulation of single- and two-phase flows, heat transfer and scientific computing.">
   <base href="../../">
-  <link rel="stylesheet" href="static/css/base.css?v=9a926782c4c1">
-  <link rel="stylesheet" href="static/css/archive.css?v=9a926782c4c1">
+  <link rel="stylesheet" href="static/css/base.css?v=1ada99dddaeb">
+  <link rel="stylesheet" href="static/css/archive.css?v=1ada99dddaeb">
 </head>
 <body class="page-archive">
   <header class="site-header">
@@ -61,8 +61,8 @@
   <article class="panel archive-document">
     <div class="latex-content">
       <hr />
-<h1 id="geometric-definitions">Geometric Definitions</h1>
-<p>Figure <a href="#fig:tri6" data-reference-type="ref" data-reference="fig:tri6">1</a> illustrates the quadratic triangular element (TRI6), which contains six nodes: three corner (vertex) nodes and three midside nodes located at the midpoints of each edge. The local coordinate system follows the standard counterclockwise convention <span class="math inline">\((i,j,k)\)</span>, ensuring positive elemental area. The geometric coefficients <span class="math inline">\((b_i,b_j,b_k)\)</span> and <span class="math inline">\((c_i,c_j,c_k)\)</span> are defined from the nodal coordinates <span class="math inline">\((x_i,y_i)\)</span> and are used to compute the derivatives of the shape functions. This element provides quadratic interpolation for displacement, velocity, or pressure fields, and is commonly employed for isoparametric formulations in incompressible flow and structural mechanics applications.</p>
+<h2 id="geometric-definitions">Geometric Definitions</h2>
+<p>Figure <a href="archive/tri6/index.html#fig:tri6" data-reference-type="ref" data-reference="fig:tri6">1</a> illustrates the quadratic triangular element (TRI6), which contains six nodes: three corner (vertex) nodes and three midside nodes located at the midpoints of each edge. The local coordinate system follows the standard counterclockwise convention <span class="math inline">\((i,j,k)\)</span>, ensuring positive elemental area. The geometric coefficients <span class="math inline">\((b_i,b_j,b_k)\)</span> and <span class="math inline">\((c_i,c_j,c_k)\)</span> are defined from the nodal coordinates <span class="math inline">\((x_i,y_i)\)</span> and are used to compute the derivatives of the shape functions. This element provides quadratic interpolation for displacement, velocity, or pressure fields, and is commonly employed for isoparametric formulations in incompressible flow and structural mechanics applications.</p>
 <figure id="fig:tri6" data-latex-placement="h!">
 <embed src="media/images/archive/tri6/tri6.svg" style="width:40.0%" />
 <figcaption>Geometric configuration and node numbering of the quadratic triangular element (TRI6).</figcaption>
@@ -85,7 +85,7 @@ y_j,\]</span> <span class="math display">\[c_i = x_k - x_j, \qquad c_j = x_i - x
 1 &amp; x_j &amp; y_j \\
 1 &amp; x_k &amp; y_k
 \end{vmatrix}.\]</span></p>
-<h1 id="mass-matrix">Mass Matrix</h1>
+<h2 id="mass-matrix">Mass Matrix</h2>
 <p>The element mass matrix <span class="math inline">\(\mathbf{m}^e\)</span> represents the consistent discretization of the inertial term within the finite element formulation. It is obtained by integrating the product of shape functions over the element domain. For the quadratic triangular element (TRI6), this matrix ensures proper energy conservation and accurate transient response by distributing the mass according to the spatial interpolation of the shape functions. The resulting matrix is symmetric, positive definite, and satisfies the partition of unity, guaranteeing consistent mass representation across the finite element mesh.</p>
 <p><span class="math display">\[\begin{equation}
 \mathbf{m}^e
@@ -105,8 +105,8 @@ N_i N_j d\Omega^e
 0 &amp; -4 &amp; 0 &amp; 16 &amp; 16 &amp; 32
 \end{bmatrix}_{(6,6)}
 \end{equation}\]</span></p>
-<h1 id="stiffness-matrices">Stiffness Matrices</h1>
-<h2 id="matrices-mathbfk_xe-and-mathbfk_ye">Matrices <span class="math inline">\(\mathbf{k}_x^e\)</span> and <span class="math inline">\(\mathbf{k}_y^e\)</span></h2>
+<h2 id="stiffness-matrices">Stiffness Matrices</h2>
+<h3 id="matrices-mathbfk_xe-and-mathbfk_ye">Matrices <span class="math inline">\(\mathbf{k}_x^e\)</span> and <span class="math inline">\(\mathbf{k}_y^e\)</span></h3>
 <p>The element stiffness matrices <span class="math inline">\(\mathbf{k}x^e\)</span> and <span class="math inline">\(\mathbf{k}y^e\)</span> arise from the spatial derivatives of the shape functions and represent the diffusive or elastic contributions in the finite element formulation. They are defined as</p>
 <p><span class="math display">\[\begin{equation}
 \mathbf{k}_x^e
@@ -167,7 +167,7 @@ N_i N_j d\Omega^e
 8(c_i^2+c_i c_k+c_k^2)
 \end{bmatrix}_{(6,6)}
 \end{equation}\]</span></p>
-<h2 id="matrix-mathbfk_xye">Matrix <span class="math inline">\(\mathbf{k}_{xy}^e\)</span></h2>
+<h3 id="matrix-mathbfk_xye">Matrix <span class="math inline">\(\mathbf{k}_{xy}^e\)</span></h3>
 <p>The mixed stiffness matrix <span class="math inline">\(\mathbf{k}_{xy}^e\)</span> accounts for the coupling between derivatives of the shape functions in the <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> directions. It is defined as</p>
 <p><span class="math display">\[\begin{equation}
 \mathbf{k}_{xy}^e
@@ -199,7 +199,7 @@ N_i N_j d\Omega^e
 4(2b_i c_i + b_i c_k + b_k c_i + 2b_k c_k)
 \end{bmatrix}_{(6,6)}
 \end{equation}\]</span></p>
-<h1 id="gradient-and-convective-operators">Gradient and Convective Operators</h1>
+<h2 id="gradient-and-convective-operators">Gradient and Convective Operators</h2>
 <p>The gradient operators <span class="math inline">\(\mathbf{g}_x^e\)</span> and <span class="math inline">\(\mathbf{g}_y^e\)</span> establish the coupling between the scalar and vector fields within the element, and are defined by</p>
 <p><span class="math display">\[\begin{equation}
 \mathbf{g}_{x}^e
@@ -268,7 +268,7 @@ c_i+2c_k &amp; c_i+c_k &amp; 2c_i+c_k
 3c_i &amp; -c_j &amp; 3c_k &amp; 4(c_i+2c_j) &amp; 4(2c_j+c_k) &amp; 8(c_i+c_k)
 \end{bmatrix}_{(6,6)}
 \end{equation}\]</span></p>
-<h1 id="divergent-operator">Divergent Operator</h1>
+<h2 id="divergent-operator">Divergent Operator</h2>
 <p>The discrete divergence operator for the quadratic triangular element (TRI6) is obtained from the transpose of the gradient matrices <span class="math inline">\(\mathbf{g}_x^e\)</span> and <span class="math inline">\(\mathbf{g}_y^e\)</span>. These matrices relate the pressure shape functions to the derivatives of the velocity shape functions, and are essential in the discretization of the incompressible continuity equation.</p>
 <p><span class="math display">\[\begin{equation}
 \mathbf{d}_{x}^e
@@ -306,7 +306,7 @@ c_i &amp; 0 &amp; 0 &amp; c_i+2c_j &amp; c_j+c_k &amp; c_i+2c_k \\
 0 &amp; 0 &amp; c_k &amp; c_i+c_j &amp; 2c_j+c_k &amp; 2c_i+c_k
 \end{bmatrix}_{(3,6)}.
 \end{equation}\]</span></p>
-<h1 id="slip-gradient-operator">Slip-Gradient Operator</h1>
+<h2 id="slip-gradient-operator">Slip-Gradient Operator</h2>
 <p>Additionally, the so-called <em>slip gradient operators</em> are introduced to enforce weak boundary conditions or coupling with immersed boundaries. These matrices, <span class="math inline">\(\mathbf{g_{slip}}_x^e\)</span> and <span class="math inline">\(\mathbf{g_{slip}}_y^e\)</span>, are defined as:</p>
 <p><span class="math display">\[\begin{equation}
   \mathbf{g_{slip}}_{x}^e
@@ -374,7 +374,7 @@ c_i &amp; c_j &amp; c_k
     if (!content) {
       return;
     }
-    let scale = 1;
+    let scale = Number.parseFloat(getComputedStyle(content).getPropertyValue('--archive-font-scale')) || 0.75;
     const setScale = (nextScale) => {
       scale = Math.min(1.2, Math.max(0.55, nextScale));
       content.style.setProperty('--archive-font-scale', scale.toFixed(2));
@@ -416,6 +416,6 @@ c_i &amp; c_j &amp; c_k
     </footer>
   </div>
 
-  <script src="static/js/main.js?v=9a926782c4c1"></script>
+  <script src="static/js/main.js?v=1ada99dddaeb"></script>
 </body>
 </html>

@@ -35,12 +35,23 @@
 }
 
 .archive-page-actions {
+  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 10px;
   margin-top: 22px;
+}
+
+.archive-page-actions .button-secondary {
+  color: #fff;
+  border-color: currentColor;
+}
+
+.archive-page-actions .button-secondary:hover {
+  color: var(--ink);
+  background: #fff;
 }
 
 .archive-tools {
@@ -70,7 +81,7 @@
 }
 
 .symbol-button {
-  background: rgba(15, 96, 116, 0.08);
+  background: var(--surface-tint);
   color: var(--primary-deep);
   font-size: 1.2rem;
   font-weight: 800;
@@ -124,7 +135,8 @@
   min-width: 0;
   max-width: 100%;
   color: var(--text);
-  font-size: calc(2rem * var(--archive-font-scale, 0.75));
+  --archive-font-scale: 0.75;
+  font-size: calc(2rem * var(--archive-font-scale));
   overflow-wrap: anywhere;
 }
 
@@ -338,6 +350,17 @@
   .site-shell {
     width: 100%;
     padding: 0;
+  }
+
+  .page-intro,
+  .page-intro > .eyebrow,
+  .page-intro .lead {
+    color: #000;
+  }
+
+  .has-reveal [data-reveal] {
+    opacity: 1;
+    transform: none;
   }
 
   .page-intro,
